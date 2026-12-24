@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "game", "runtimeExecutable": "node", "runtimeArgs": ["server.mjs"], "port": 5180 },
+    { "name": "live-arm", "runtimeExecutable": "npm", "runtimeArgs": ["run", "live"], "port": 5181 }
+  ]
+}

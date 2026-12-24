@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 3D body</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div id="scene">
+  <canvas id="view" aria-label="3D body. Drag to turn, scroll to zoom."></canvas>
+  <div class="bar" id="cameras" role="group" aria-label="Camera"></div>
+  <p id="balance" aria-live="polite"></p>
+</div>
+<aside>
+  <h1>The 3D body</h1>
+  <p id="facts"></p>
+  <h2>Small test A: one elbow</h2>
+  <p class="note">No network yet. Move the slider and the elbow follows at once. The thin black line is where it was told to go.</p>
+  <div id="small"></div>
+  <h2>Postures, by hand</h2>
+  <div class="chips" id="postures"></div>
+  <h2>Physics test</h2>
+  <p class="note">Recordings from the physics engine. Here every movement comes from forces.</p>
+  <div class="chips" id="clips"></div>
+  <div id="player" hidden>
+    <input type="range" id="time" min="0" step="1" value="0" aria-label="Time">
+    <div class="chips"><button type="button" id="play">Pause</button><button type="button" id="slow" aria-pressed="false">Slow motion</button><output id="clock"></output></div>
+  </div>
+  <h2>Show</h2>
+  <div class="checks">
+    <label><input type="checkbox" id="xray">Skeleton</label>
+    <label><input type="checkbox" id="weight" checked>Weight and support</label>
+  </div>
+  <h2>Joints</h2>
+  <div class="tabs" id="sides" role="group" aria-label="Which side to move"></div>
+  <div id="joints"></div>
+</aside>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

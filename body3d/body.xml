@@ -1,0 +1,186 @@
+<!-- Made by body3d/export.mjs from body3d/body.js. Do not edit by hand. -->
+<mujoco model="fighter">
+  <compiler angle="degree" autolimits="true" inertiafromgeom="true"/>
+  <option gravity="0 0 -9.81"/>
+  <default>
+    <joint damping="0.5" armature="0.01"/>
+    <geom friction="0.9"/>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="20 20 0.1"/>
+    <body name="pelvis" pos="0 0 0.93">
+      <freejoint name="root"/>
+      <geom name="pelvis_0" type="capsule" fromto="0 0.055 0.02 0 -0.055 0.02" size="0.1" mass="10.5"/>
+      <body name="waist" pos="0 0 0.1">
+        <joint name="waistBend" type="hinge" axis="0 1 0" range="-20 45"/>
+        <joint name="waistSide" type="hinge" axis="1 0 0" range="-18 18"/>
+        <geom name="waist_0" type="capsule" fromto="0 0.045 0.06 0 -0.045 0.06" size="0.095" mass="9.5"/>
+        <body name="chest" pos="0 0 0.15">
+          <joint name="backBend" type="hinge" axis="0 1 0" range="-15 30"/>
+          <joint name="backSide" type="hinge" axis="1 0 0" range="-22 22"/>
+          <joint name="backTurn" type="hinge" axis="0 0 1" range="-40 40"/>
+          <geom name="chest_0" type="capsule" fromto="0 0.045 0.03 0 -0.045 0.03" size="0.1" mass="5"/>
+          <geom name="chest_1" type="capsule" fromto="0 0.045 0.15 0 -0.045 0.15" size="0.105" mass="8"/>
+          <geom name="chest_2" type="capsule" fromto="0 0.02 0.265 0 -0.02 0.265" size="0.05" mass="1"/>
+          <body name="head" pos="0 0 0.34">
+            <joint name="neckBend" type="hinge" axis="0 1 0" range="-50 45"/>
+            <joint name="neckSide" type="hinge" axis="1 0 0" range="-35 35"/>
+            <joint name="neckTurn" type="hinge" axis="0 0 1" range="-70 70"/>
+            <geom name="head_0" type="capsule" fromto="0 0 -0.01 0.01 0 0.08" size="0.055" mass="1.1"/>
+            <geom name="head_1" type="capsule" fromto="0.015 0 0.15 0.015 0 0.19" size="0.095" mass="4.5"/>
+          </body>
+          <body name="bladeL" pos="0 0.02 0.27">
+            <joint name="bladeForwardL" type="hinge" axis="0 0 -1" range="-20 30"/>
+            <joint name="bladeUpL" type="hinge" axis="1 0 0" range="-8 35"/>
+            <geom name="bladeL_0" type="capsule" fromto="0 0.075 0 0 0.15 0" size="0.052" mass="1"/>
+            <body name="upperArmL" pos="0 0.185 0">
+              <joint name="shoulderBendL" type="hinge" axis="0 -1 0" range="-50 170"/>
+              <joint name="shoulderSideL" type="hinge" axis="1 0 0" range="-45 90"/>
+              <joint name="shoulderTurnL" type="hinge" axis="0 0 1" range="-80 80"/>
+              <geom name="upperArmL_0" type="capsule" fromto="0 0 0 0 0 -0.27" size="0.047" mass="2.1"/>
+              <body name="forearmL" pos="0 0 -0.3">
+                <joint name="elbowL" type="hinge" axis="0 -1 0" range="0 145"/>
+                <geom name="forearmL_0" type="capsule" fromto="0 0 -0.01 0 0 -0.23" size="0.037" mass="1.2"/>
+                <body name="handL" pos="0 0 -0.26">
+                  <joint name="wristBendL" type="hinge" axis="-0.70711 0.70711 0" range="-85 75"/>
+                  <joint name="wristSideL" type="hinge" axis="-0.70711 -0.70711 0" range="-30 20"/>
+                  <geom name="handL_0" type="capsule" fromto="0.01556 -0.01556 -0.03 0.01556 -0.01556 -0.095" size="0.022" mass="0.225"/>
+                  <geom name="handL_1" type="capsule" fromto="-0.01556 0.01556 -0.03 -0.01556 0.01556 -0.095" size="0.022" mass="0.225"/>
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="bladeR" pos="0 -0.02 0.27">
+            <joint name="bladeForwardR" type="hinge" axis="0 0 1" range="-20 30"/>
+            <joint name="bladeUpR" type="hinge" axis="-1 0 0" range="-8 35"/>
+            <geom name="bladeR_0" type="capsule" fromto="0 -0.075 0 0 -0.15 0" size="0.052" mass="1"/>
+            <body name="upperArmR" pos="0 -0.185 0">
+              <joint name="shoulderBendR" type="hinge" axis="0 -1 0" range="-50 170"/>
+              <joint name="shoulderSideR" type="hinge" axis="-1 0 0" range="-45 90"/>
+              <joint name="shoulderTurnR" type="hinge" axis="0 0 -1" range="-80 80"/>
+              <geom name="upperArmR_0" type="capsule" fromto="0 0 0 0 0 -0.27" size="0.047" mass="2.1"/>
+              <body name="forearmR" pos="0 0 -0.3">
+                <joint name="elbowR" type="hinge" axis="0 -1 0" range="0 145"/>
+                <geom name="forearmR_0" type="capsule" fromto="0 0 -0.01 0 0 -0.23" size="0.037" mass="1.2"/>
+                <body name="handR" pos="0 0 -0.26">
+                  <joint name="wristBendR" type="hinge" axis="0.70711 0.70711 0" range="-85 75"/>
+                  <joint name="wristSideR" type="hinge" axis="0.70711 -0.70711 0" range="-30 20"/>
+                  <geom name="handR_0" type="capsule" fromto="0.01556 0.01556 -0.03 0.01556 0.01556 -0.095" size="0.022" mass="0.225"/>
+                  <geom name="handR_1" type="capsule" fromto="-0.01556 -0.01556 -0.03 -0.01556 -0.01556 -0.095" size="0.022" mass="0.225"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="thighL" pos="0 0.085 0">
+        <joint name="hipBendL" type="hinge" axis="0 -1 0" range="-25 125"/>
+        <joint name="hipSideL" type="hinge" axis="1 0 0" range="-25 70"/>
+        <joint name="hipTurnL" type="hinge" axis="0 0 1" range="-40 55"/>
+        <geom name="thighL_0" type="capsule" fromto="0 0 -0.03 0 0 -0.37" size="0.072" mass="7.5"/>
+        <body name="shinL" pos="0 0 -0.43">
+          <joint name="kneeL" type="hinge" axis="0 1 0" range="0 150"/>
+          <geom name="shinL_0" type="capsule" fromto="0 0 -0.01 0 0 -0.385" size="0.05" mass="3.4"/>
+          <body name="footL" pos="0 0 -0.43">
+            <joint name="ankleBendL" type="hinge" axis="0 -1 0" range="-50 32"/>
+            <joint name="ankleRollL" type="hinge" axis="-1 0 0" range="-18 32"/>
+            <geom name="footL_0" type="capsule" fromto="-0.05 0.018 -0.042 0.105 0.03 -0.042" size="0.028" mass="0.45"/>
+            <geom name="footL_1" type="capsule" fromto="-0.05 -0.018 -0.042 0.105 -0.022 -0.042" size="0.028" mass="0.45"/>
+            <body name="toesL" pos="0.115 0 -0.05">
+              <joint name="toesL" type="hinge" axis="0 -1 0" range="-30 65"/>
+              <geom name="toesL_0" type="capsule" fromto="0.012 0.028 0 0.04 0.026 0" size="0.02" mass="0.07"/>
+              <geom name="toesL_1" type="capsule" fromto="0.012 -0.022 0 0.05 -0.02 0" size="0.02" mass="0.08"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="thighR" pos="0 -0.085 0">
+        <joint name="hipBendR" type="hinge" axis="0 -1 0" range="-25 125"/>
+        <joint name="hipSideR" type="hinge" axis="-1 0 0" range="-25 70"/>
+        <joint name="hipTurnR" type="hinge" axis="0 0 -1" range="-40 55"/>
+        <geom name="thighR_0" type="capsule" fromto="0 0 -0.03 0 0 -0.37" size="0.072" mass="7.5"/>
+        <body name="shinR" pos="0 0 -0.43">
+          <joint name="kneeR" type="hinge" axis="0 1 0" range="0 150"/>
+          <geom name="shinR_0" type="capsule" fromto="0 0 -0.01 0 0 -0.385" size="0.05" mass="3.4"/>
+          <body name="footR" pos="0 0 -0.43">
+            <joint name="ankleBendR" type="hinge" axis="0 -1 0" range="-50 32"/>
+            <joint name="ankleRollR" type="hinge" axis="1 0 0" range="-18 32"/>
+            <geom name="footR_0" type="capsule" fromto="-0.05 -0.018 -0.042 0.105 -0.03 -0.042" size="0.028" mass="0.45"/>
+            <geom name="footR_1" type="capsule" fromto="-0.05 0.018 -0.042 0.105 0.022 -0.042" size="0.028" mass="0.45"/>
+            <body name="toesR" pos="0.115 0 -0.05">
+              <joint name="toesR" type="hinge" axis="0 -1 0" range="-30 65"/>
+              <geom name="toesR_0" type="capsule" fromto="0.012 -0.028 0 0.04 -0.026 0" size="0.02" mass="0.07"/>
+              <geom name="toesR_1" type="capsule" fromto="0.012 0.022 0 0.05 0.02 0" size="0.02" mass="0.08"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="pelvis" body2="waist"/>
+    <exclude body1="waist" body2="chest"/>
+    <exclude body1="chest" body2="head"/>
+    <exclude body1="chest" body2="bladeL"/>
+    <exclude body1="bladeL" body2="upperArmL"/>
+    <exclude body1="upperArmL" body2="forearmL"/>
+    <exclude body1="forearmL" body2="handL"/>
+    <exclude body1="chest" body2="bladeR"/>
+    <exclude body1="bladeR" body2="upperArmR"/>
+    <exclude body1="upperArmR" body2="forearmR"/>
+    <exclude body1="forearmR" body2="handR"/>
+    <exclude body1="pelvis" body2="thighL"/>
+    <exclude body1="thighL" body2="shinL"/>
+    <exclude body1="shinL" body2="footL"/>
+    <exclude body1="footL" body2="toesL"/>
+    <exclude body1="pelvis" body2="thighR"/>
+    <exclude body1="thighR" body2="shinR"/>
+    <exclude body1="shinR" body2="footR"/>
+    <exclude body1="footR" body2="toesR"/>
+    <exclude body1="bladeL" body2="head"/>
+    <exclude body1="bladeR" body2="head"/>
+    <exclude body1="bladeL" body2="bladeR"/>
+    <exclude body1="waist" body2="thighL"/>
+    <exclude body1="waist" body2="thighR"/>
+  </contact>
+  <actuator>
+    <position name="waistBend" joint="waistBend" kp="680" kv="45.33333" ctrlrange="-0.34907 0.7854" forcerange="-340 230"/>
+    <position name="waistSide" joint="waistSide" kp="360" kv="24" ctrlrange="-0.31416 0.31416" forcerange="-180 180"/>
+    <position name="backBend" joint="backBend" kp="560" kv="37.33333" ctrlrange="-0.2618 0.5236" forcerange="-280 200"/>
+    <position name="backSide" joint="backSide" kp="320" kv="21.33333" ctrlrange="-0.38397 0.38397" forcerange="-160 160"/>
+    <position name="backTurn" joint="backTurn" kp="260" kv="17.33333" ctrlrange="-0.69813 0.69813" forcerange="-130 130"/>
+    <position name="neckBend" joint="neckBend" kp="110" kv="7.33333" ctrlrange="-0.87266 0.7854" forcerange="-55 35"/>
+    <position name="neckSide" joint="neckSide" kp="70" kv="4.66667" ctrlrange="-0.61087 0.61087" forcerange="-35 35"/>
+    <position name="neckTurn" joint="neckTurn" kp="40" kv="2.66667" ctrlrange="-1.22173 1.22173" forcerange="-20 20"/>
+    <position name="bladeForwardL" joint="bladeForwardL" kp="300" kv="20" ctrlrange="-0.34907 0.5236" forcerange="-150 150"/>
+    <position name="bladeUpL" joint="bladeUpL" kp="340" kv="22.66667" ctrlrange="-0.13963 0.61087" forcerange="-130 170"/>
+    <position name="shoulderBendL" joint="shoulderBendL" kp="240" kv="16" ctrlrange="-0.87266 2.96706" forcerange="-120 110"/>
+    <position name="shoulderSideL" joint="shoulderSideL" kp="220" kv="14.66667" ctrlrange="-0.7854 1.5708" forcerange="-110 90"/>
+    <position name="shoulderTurnL" joint="shoulderTurnL" kp="140" kv="9.33333" ctrlrange="-1.39626 1.39626" forcerange="-70 50"/>
+    <position name="elbowL" joint="elbowL" kp="170" kv="11.33333" ctrlrange="0 2.53073" forcerange="-70 85"/>
+    <position name="wristBendL" joint="wristBendL" kp="36" kv="2.4" ctrlrange="-1.48353 1.309" forcerange="-12 18"/>
+    <position name="wristSideL" joint="wristSideL" kp="28" kv="1.86667" ctrlrange="-0.5236 0.34907" forcerange="-14 14"/>
+    <position name="bladeForwardR" joint="bladeForwardR" kp="300" kv="20" ctrlrange="-0.34907 0.5236" forcerange="-150 150"/>
+    <position name="bladeUpR" joint="bladeUpR" kp="340" kv="22.66667" ctrlrange="-0.13963 0.61087" forcerange="-130 170"/>
+    <position name="shoulderBendR" joint="shoulderBendR" kp="240" kv="16" ctrlrange="-0.87266 2.96706" forcerange="-120 110"/>
+    <position name="shoulderSideR" joint="shoulderSideR" kp="220" kv="14.66667" ctrlrange="-0.7854 1.5708" forcerange="-110 90"/>
+    <position name="shoulderTurnR" joint="shoulderTurnR" kp="140" kv="9.33333" ctrlrange="-1.39626 1.39626" forcerange="-70 50"/>
+    <position name="elbowR" joint="elbowR" kp="170" kv="11.33333" ctrlrange="0 2.53073" forcerange="-70 85"/>
+    <position name="wristBendR" joint="wristBendR" kp="36" kv="2.4" ctrlrange="-1.48353 1.309" forcerange="-12 18"/>
+    <position name="wristSideR" joint="wristSideR" kp="28" kv="1.86667" ctrlrange="-0.5236 0.34907" forcerange="-14 14"/>
+    <position name="hipBendL" joint="hipBendL" kp="600" kv="40" ctrlrange="-0.43633 2.18166" forcerange="-300 190"/>
+    <position name="hipSideL" joint="hipSideL" kp="300" kv="20" ctrlrange="-0.43633 1.22173" forcerange="-150 150"/>
+    <position name="hipTurnL" joint="hipTurnL" kp="140" kv="9.33333" ctrlrange="-0.69813 0.95993" forcerange="-70 70"/>
+    <position name="kneeL" joint="kneeL" kp="560" kv="37.33333" ctrlrange="0 2.61799" forcerange="-280 140"/>
+    <position name="ankleBendL" joint="ankleBendL" kp="360" kv="24" ctrlrange="-0.87266 0.55851" forcerange="-180 50"/>
+    <position name="ankleRollL" joint="ankleRollL" kp="70" kv="4.66667" ctrlrange="-0.31416 0.55851" forcerange="-35 35"/>
+    <position name="toesL" joint="toesL" kp="50" kv="3.33333" ctrlrange="-0.5236 1.13446" forcerange="-25 8"/>
+    <position name="hipBendR" joint="hipBendR" kp="600" kv="40" ctrlrange="-0.43633 2.18166" forcerange="-300 190"/>
+    <position name="hipSideR" joint="hipSideR" kp="300" kv="20" ctrlrange="-0.43633 1.22173" forcerange="-150 150"/>
+    <position name="hipTurnR" joint="hipTurnR" kp="140" kv="9.33333" ctrlrange="-0.69813 0.95993" forcerange="-70 70"/>
+    <position name="kneeR" joint="kneeR" kp="560" kv="37.33333" ctrlrange="0 2.61799" forcerange="-280 140"/>
+    <position name="ankleBendR" joint="ankleBendR" kp="360" kv="24" ctrlrange="-0.87266 0.55851" forcerange="-180 50"/>
+    <position name="ankleRollR" joint="ankleRollR" kp="70" kv="4.66667" ctrlrange="-0.31416 0.55851" forcerange="-35 35"/>
+    <position name="toesR" joint="toesR" kp="50" kv="3.33333" ctrlrange="-0.5236 1.13446" forcerange="-25 8"/>
+  </actuator>
+</mujoco>

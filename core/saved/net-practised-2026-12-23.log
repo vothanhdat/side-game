@@ -1,0 +1,8 @@
+start (7.19, 83.00, 901.00, 0.33, 0.32)
+136s generation 8 average 5.91 | unseen: score, falls, emergency steps, speed forward and back (8.74, 62.00, 1226.00, 0.40, 0.42) saved
+263s generation 16 average 6.39 | unseen: score, falls, emergency steps, speed forward and back (8.19, 74.00, 1236.00, 0.36, 0.42)
+389s generation 24 average 7.46 | unseen: score, falls, emergency steps, speed forward and back (9.23, 63.00, 1133.00, 0.36, 0.47) saved
+515s generation 32 average 7.29 | unseen: score, falls, emergency steps, speed forward and back (9.18, 73.00, 1046.00, 0.43, 0.40)
+640s generation 40 average 8.08 | unseen: score, falls, emergency steps, speed forward and back (10.00, 56.00, 858.00, 0.37, 0.41) saved
+767s generation 48 average 8.34 | unseen: score, falls, emergency steps, speed forward and back (10.18, 55.00, 811.00, 0.36, 0.45) saved
+896s generation 56 average 8.38 | unseen: score, falls, emergency steps, speed forward and back (10.18, 56.00, 808.00, 0.37, 0.39) saved

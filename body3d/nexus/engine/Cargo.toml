@@ -1,0 +1,31 @@
+[package]
+name = "engine"
+version = "0.1.0"
+edition = "2024"
+description = "The 3D body in physics: Rapier on the CPU, Nexus on the GPU. Speed and correctness checks."
+
+[features]
+gpu = ["dep:nexus3d", "dep:nexus_rbd3d", "dep:khal", "dep:vortx"]
+
+[dependencies]
+rapier3d = "0.36.0"
+rapier3d-mjcf = "0.36.0"
+pollster = "1"
+nexus3d = { path = "../source/crates/nexus3d", default-features = false, features = ["dim3", "f32", "rbd", "metal"], optional = true }
+nexus_rbd3d = { path = "../source/crates/nexus_rbd3d", default-features = false, features = ["dim3", "f32", "metal"], optional = true }
+khal = { version = "0.4", features = ["derive"], optional = true }
+vortx = { version = "0.5", optional = true }
+
+[profile.release]
+debug = 1
+
+# same sources as Nexus itself uses
+[patch.crates-io]
+khal = { git = "https://github.com/dimforge/khal", tag = "v0.4.0" }
+khal-derive = { git = "https://github.com/dimforge/khal", tag = "v0.4.0" }
+khal-std = { git = "https://github.com/dimforge/khal", tag = "v0.4.0" }
+khal-builder = { git = "https://github.com/dimforge/khal", tag = "v0.4.0" }
+vortx = { git = "https://github.com/dimforge/vortx", tag = "v0.5.0" }
+vortx-shaders = { git = "https://github.com/dimforge/vortx", tag = "v0.5.0" }
+
+[workspace]

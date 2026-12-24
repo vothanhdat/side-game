@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bone &amp; Sinew</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Fight arena"></canvas>
+<div id="hud" hidden>
+  <section class="side" id="p0"></section>
+  <div class="mid"><div id="round"></div><div id="clock"></div></div>
+  <section class="side right" id="p1"></section>
+</div>
+<div id="call" aria-live="polite"></div>
+<div id="hint" hidden><b>A D</b> move <b>S</b> duck <b>J</b> jab <b>K</b> cross <b>L</b> kick <b>I</b> knee <b>Space</b> guard <b>W S</b> aim high, low <b>P</b> pause</div>
+<main id="menu">
+  <h1>Bone &amp; Sinew</h1>
+  <p class="lede">Two bodies made of bone, joint and muscle. Nothing is animated and there are no hit points. Muscles pull, feet push on the floor, and whatever happens next is physics.</p>
+  <div class="row"><button id="play">Fight</button><button id="watch" class="quiet">Watch two rivals</button></div>
+  <fieldset id="level"><legend>Rival</legend>
+    <label><input type="radio" name="lv" value="0.15">Novice</label><label><input type="radio" name="lv" value="0.5" checked>Fighter</label><label><input type="radio" name="lv" value="0.95">Master</label>
+  </fieldset>
+  <dl>
+    <div><dt>A D</dt><dd>step back, step in</dd></div><div><dt>J</dt><dd>jab, lead hand</dd></div>
+    <div><dt>S</dt><dd>duck</dd></div><div><dt>K</dt><dd>cross, rear hand</dd></div>
+    <div><dt>Space</dt><dd>guard</dd></div><div><dt>L</dt><dd>kick</dd></div>
+    <div><dt>W / S + strike</dt><dd>aim high, aim low</dd></div><div><dt>I</dt><dd>knee</dd></div>
+    <div><dt>X</dt><dd>show or hide flesh</dd></div><div><dt>T</dt><dd>slow motion</dd></div>
+  </dl>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

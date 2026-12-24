@@ -1,0 +1,14 @@
+{
+  "name": "side-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A martial arts fighting game where everything comes from physics: bones, joints, muscles, contact.",
+  "scripts": {
+    "start": "node server.mjs",
+    "live": "body3d/nexus/.venv/bin/python body3d/nexus/live.py",
+    "test": "node --test",
+    "bouts": "node tools/bouts.mjs",
+    "train": "cargo run --quiet --release --offline --manifest-path core/Cargo.toml --bin evolve --"
+  }
+}
