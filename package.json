@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.mjs",
     "live": "body3d/nexus/.venv/bin/python body3d/nexus/live.py",
-    "test": "node --test",
+    "test": "node --test test/*.test.mjs",
     "bouts": "node tools/bouts.mjs",
     "train": "cargo run --quiet --release --offline --manifest-path core/Cargo.toml --bin evolve --"
   }
